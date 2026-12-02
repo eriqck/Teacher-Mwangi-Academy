@@ -164,11 +164,18 @@ main {
   box-shadow: var(--shadow);
   font-weight: 700;
 }
-.brand-mark img,
-.home-brand-mark img,
-.teacher-tools-brand-mark img {
-  border-radius: inherit;
-  object-fit: cover;
+.brand-logo {
+  position: relative;
+  display: block;
+  width: 190px;
+  height: 54px;
+}
+
+.brand-logo img,
+.home-brand-logo img,
+.teacher-tools-brand-logo img {
+  object-fit: contain;
+  object-position: left center;
 }
 
 .nav-links,
@@ -2321,9 +2328,11 @@ main {
   color: white;
 }
 
-.teacher-tools-brand-mark {
+.teacher-tools-brand-logo {
   position: relative;
-  overflow: hidden;
+  width: 176px;
+  height: 58px;
+  flex: 0 0 auto;
 }
 
 .teacher-tools-profile {
@@ -3265,19 +3274,11 @@ main {
   min-width: 0;
 }
 
-.home-brand-mark {
+.home-brand-logo {
   position: relative;
-  width: 42px;
-  height: 42px;
-  overflow: hidden;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, #064e3b, #f97316);
-  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.22);
+  display: block;
+  width: 190px;
+  height: 58px;
 }
 
 .home-brand-copy {

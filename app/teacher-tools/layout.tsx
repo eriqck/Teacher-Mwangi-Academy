@@ -26,8 +26,8 @@ export default async function TeacherToolsLayout({
     <main className="teacher-tools-shell">
       <aside className="teacher-tools-sidebar">
         <div className="teacher-tools-brand">
-          <div className="teacher-tools-brand-mark">
-            <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="52px" priority />
+          <div className="teacher-tools-brand-logo">
+            <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="176px" priority />
           </div>
           <div>
             <strong>Teacher Mwangi Tools</strong>

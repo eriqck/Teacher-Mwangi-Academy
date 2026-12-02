@@ -41,10 +41,9 @@ export default function MasterclassRegistration() {
     <main className="masterclass-page">
       <header className="masterclass-nav">
         <a href="/" className="masterclass-brand" aria-label="Tr. Mwangi Academy home">
-          <span className="masterclass-brand-mark">
-            <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="58px" priority />
+          <span className="masterclass-brand-logo">
+            <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="220px" priority />
           </span>
-          <span><strong>Tr. Mwangi Academy</strong><small>Learn • Practice • Excel</small></span>
         </a>
         <nav className="masterclass-nav-links" aria-label="Primary navigation">
           <a href="/">Home</a><a className="is-active" href="/masterclass">Masterclasses</a><a href="/dashboard">Resources</a><a href="/#about">About</a>

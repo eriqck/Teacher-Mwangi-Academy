@@ -70,11 +70,8 @@ export default async function HomePage() {
       <section className="page-shell home-nav-wrap">
         <nav className="home-nav" aria-label="Primary">
           <Link href="/" className="home-brand">
-            <span className="home-brand-mark">
-              <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="48px" priority />
-            </span>
-            <span className="home-brand-copy">
-              <span className="home-brand-title">{academyName}</span>
+            <span className="home-brand-logo">
+              <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="190px" priority />
             </span>
           </Link>
 
