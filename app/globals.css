@@ -152,8 +152,10 @@ main {
 }
 
 .brand-mark {
+  position: relative;
   width: 44px;
   height: 44px;
+  overflow: hidden;
   border-radius: 14px;
   display: grid;
   place-items: center;
@@ -161,6 +163,12 @@ main {
   background: linear-gradient(135deg, var(--secondary), var(--accent));
   box-shadow: var(--shadow);
   font-weight: 700;
+}
+.brand-mark img,
+.home-brand-mark img,
+.teacher-tools-brand-mark img {
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .nav-links,
@@ -2313,6 +2321,11 @@ main {
   color: white;
 }
 
+.teacher-tools-brand-mark {
+  position: relative;
+  overflow: hidden;
+}
+
 .teacher-tools-profile {
   margin-top: 18px;
   padding-top: 18px;
@@ -3253,8 +3266,10 @@ main {
 }
 
 .home-brand-mark {
+  position: relative;
   width: 42px;
   height: 42px;
+  overflow: hidden;
   border-radius: 50%;
   display: grid;
   place-items: center;

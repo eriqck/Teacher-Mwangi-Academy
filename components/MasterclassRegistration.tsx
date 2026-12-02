@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import "./MasterclassRegistration.css";
+import mwangiLogo from "@/assets/mwangi.jpg";
+import masterclassStudent from "@/assets/tr.jpg";
 
 const MASTERCLASS_DATE = new Date("2026-12-08T09:00:00+03:00").getTime();
 const PAYSTACK_PAYMENT_LINK = "https://paystack.shop/pay/0zn6rjq69-";
@@ -38,7 +41,9 @@ export default function MasterclassRegistration() {
     <main className="masterclass-page">
       <header className="masterclass-nav">
         <a href="/" className="masterclass-brand" aria-label="Tr. Mwangi Academy home">
-          <span className="masterclass-brand-mark">T</span>
+          <span className="masterclass-brand-mark">
+            <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="58px" priority />
+          </span>
           <span><strong>Tr. Mwangi Academy</strong><small>Learn • Practice • Excel</small></span>
         </a>
         <nav className="masterclass-nav-links" aria-label="Primary navigation">
@@ -61,7 +66,7 @@ export default function MasterclassRegistration() {
             <div className="masterclass-inline-countdown" aria-label="Masterclass countdown"><CountdownBox value={timeLeft.days} label="Days" /><CountdownBox value={timeLeft.hours} label="Hours" /><CountdownBox value={timeLeft.minutes} label="Minutes" /><CountdownBox value={timeLeft.seconds} label="Seconds" /></div>
           </div>
 
-          <div className="masterclass-student-visual" aria-hidden="true"><div className="masterclass-student-aura" /><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1050&q=88" alt="" /><p>Don&apos;t Miss Out!</p></div>
+          <div className="masterclass-student-visual"><div className="masterclass-student-aura" /><Image src={masterclassStudent} alt="Grade 11 student ready for the masterclass" fill sizes="(max-width: 1120px) 60vw, 34vw" priority /><p>Don&apos;t Miss Out!</p></div>
 
           <aside className="masterclass-payment-card">
             <div className="masterclass-payment-heading"><span aria-hidden="true">✦</span>Masterclass Starts In</div>

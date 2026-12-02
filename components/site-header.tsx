@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getCurrentUser } from "@/lib/auth";
 import { academyName } from "@/lib/business";
 import type { UserRecord } from "@/lib/store";
+import mwangiLogo from "@/assets/mwangi.jpg";
 
 export async function SiteHeader({ user: initialUser }: { user?: UserRecord | null } = {}) {
   const user = initialUser === undefined ? await getCurrentUser() : initialUser;
@@ -20,7 +22,9 @@ export async function SiteHeader({ user: initialUser }: { user?: UserRecord | nu
   return (
     <header className="page-shell nav">
       <Link href="/" className="brand">
-        <span className="brand-mark">TM</span>
+        <span className="brand-mark">
+          <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="48px" priority />
+        </span>
         <span>{academyName}</span>
       </Link>
 

@@ -5,6 +5,7 @@ import path from "path";
 import { getCurrentUser } from "@/lib/auth";
 import { academyName } from "@/lib/business";
 import { levels, membershipPlans } from "@/lib/catalog";
+import mwangiLogo from "@/assets/mwangi.jpg";
 
 const heroCards = [
   { icon: "📘", title: "Schemes", text: "Term-ready plans", href: "/levels/grade-6/schemes" },
@@ -69,7 +70,9 @@ export default async function HomePage() {
       <section className="page-shell home-nav-wrap">
         <nav className="home-nav" aria-label="Primary">
           <Link href="/" className="home-brand">
-            <span className="home-brand-mark">TM</span>
+            <span className="home-brand-mark">
+              <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="48px" priority />
+            </span>
             <span className="home-brand-copy">
               <span className="home-brand-title">{academyName}</span>
             </span>

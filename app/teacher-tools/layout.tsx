@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getCurrentUser } from "@/lib/auth";
+import mwangiLogo from "@/assets/mwangi.jpg";
 
 export default async function TeacherToolsLayout({
   children
@@ -24,7 +26,9 @@ export default async function TeacherToolsLayout({
     <main className="teacher-tools-shell">
       <aside className="teacher-tools-sidebar">
         <div className="teacher-tools-brand">
-          <div className="teacher-tools-brand-mark">TM</div>
+          <div className="teacher-tools-brand-mark">
+            <Image src={mwangiLogo} alt="Teacher Mwangi Academy" fill sizes="52px" priority />
+          </div>
           <div>
             <strong>Teacher Mwangi Tools</strong>
             <p>Lesson-plan workspace</p>
