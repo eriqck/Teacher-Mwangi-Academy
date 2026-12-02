@@ -3,178 +3,80 @@
 import { useEffect, useState } from "react";
 import "./MasterclassRegistration.css";
 
-const MASTERCLASS_DATE = new Date(
-  "2026-12-08T09:00:00+03:00"
-).getTime();
+const MASTERCLASS_DATE = new Date("2026-12-08T09:00:00+03:00").getTime();
 const PAYSTACK_PAYMENT_LINK = "https://paystack.shop/pay/0zn6rjq69-";
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
+type TimeLeft = { days: number; hours: number; minutes: number; seconds: number };
 
-const calculateTimeLeft = (): TimeLeft => {
-  const difference = MASTERCLASS_DATE - Date.now();
-
-  if (difference <= 0) {
-    return {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    };
-  }
-
+function getTimeLeft(): TimeLeft {
+  const difference = Math.max(0, MASTERCLASS_DATE - Date.now());
   return {
-    days: Math.floor(
-      difference / (1000 * 60 * 60 * 24)
-    ),
-
-    hours: Math.floor(
-      (difference / (1000 * 60 * 60)) % 24
-    ),
-
-    minutes: Math.floor(
-      (difference / (1000 * 60)) % 60
-    ),
-
-    seconds: Math.floor((difference / 1000) % 60),
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / (1000 * 60)) % 60),
+    seconds: Math.floor((difference / 1000) % 60)
   };
-};
-
-const formatNumber = (number: number): string => {
-  return number.toString().padStart(2, "0");
-};
-
-interface TimeBoxProps {
-  value: number;
-  label: string;
 }
 
-function TimeBox({ value, label }: TimeBoxProps) {
-  return (
-    <div className="time-item">
-      <div className="time-number">{formatNumber(value)}</div>
-      <span>{label}</span>
-    </div>
-  );
+function number(value: number) {
+  return value.toString().padStart(2, "0");
+}
+
+function CountdownBox({ value, label }: { value: number; label: string }) {
+  return <div className="masterclass-countdown-box"><strong>{number(value)}</strong><span>{label}</span></div>;
 }
 
 export default function MasterclassRegistration() {
-  const [timeLeft, setTimeLeft] =
-    useState<TimeLeft>(calculateTimeLeft());
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [requestError, setRequestError] = useState<string | null>(null);
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-
-    return () => clearInterval(timer);
+    const timer = window.setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+    return () => window.clearInterval(timer);
   }, []);
-
-  const handleSubmit = async () => {
-    setRequestError(null);
-    setIsSubmitting(true);
-
-    try {
-      window.location.href = PAYSTACK_PAYMENT_LINK;
-    } catch (error) {
-      setRequestError(
-        error instanceof Error ? error.message : "An unexpected error occurred."
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <main className="masterclass-page">
-      <div className="masterclass-card">
-        <section className="masterclass-content">
-          <div className="academy-logo">
-            <div className="logo-mark">T</div>
-            <span>TR MWANGI ACADEMY</span>
+      <header className="masterclass-nav">
+        <a href="/" className="masterclass-brand" aria-label="Tr. Mwangi Academy home">
+          <span className="masterclass-brand-mark">T</span>
+          <span><strong>Tr. Mwangi Academy</strong><small>Learn • Practice • Excel</small></span>
+        </a>
+        <nav className="masterclass-nav-links" aria-label="Primary navigation">
+          <a href="/">Home</a><a className="is-active" href="/masterclass">Masterclasses</a><a href="/dashboard">Resources</a><a href="/#about">About</a>
+        </nav>
+        <a href="/login" className="masterclass-account-link"><span aria-hidden="true">●</span>My Account</a>
+      </header>
+
+      <section className="masterclass-hero">
+        <div className="masterclass-hero-pattern" aria-hidden="true">⌑</div>
+        <div className="masterclass-hero-content">
+          <div className="masterclass-copy">
+            <p className="masterclass-kicker"><span aria-hidden="true">▰</span>Join us for this exclusive masterclass</p>
+            <h1><span>Grade 11</span><em>One-on-One</em><span>Interaction</span></h1>
+            <p className="masterclass-description">Join me, Tr. Mwangi, for a one-on-one conversation with Grade 11 students as we explore different school cultures and the practices that make some schools stand out in discipline and academic excellence.</p>
+            <div className="masterclass-event-details">
+              <div className="masterclass-event-detail"><span className="masterclass-event-icon" aria-hidden="true">▣</span><span><small>Date</small><strong>Tuesday,<br />December 8, 2026</strong></span></div>
+              <div className="masterclass-event-detail"><span className="masterclass-event-icon masterclass-clock" aria-hidden="true">◷</span><span><small>Time</small><strong>9:00 AM EAT</strong></span></div>
+            </div>
+            <div className="masterclass-inline-countdown" aria-label="Masterclass countdown"><CountdownBox value={timeLeft.days} label="Days" /><CountdownBox value={timeLeft.hours} label="Hours" /><CountdownBox value={timeLeft.minutes} label="Minutes" /><CountdownBox value={timeLeft.seconds} label="Seconds" /></div>
           </div>
 
-          <div className="content-wrapper">
-            <p className="eyebrow">JOIN US ON TUESDAY</p>
+          <div className="masterclass-student-visual" aria-hidden="true"><div className="masterclass-student-aura" /><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1050&q=88" alt="" /><p>Don&apos;t Miss Out!</p></div>
 
-            <h1>
-              Grade 11
-              <br />
-              <span>One-on-One Interaction</span>
-            </h1>
+          <aside className="masterclass-payment-card">
+            <div className="masterclass-payment-heading"><span aria-hidden="true">✦</span>Masterclass Starts In</div>
+            <div className="masterclass-payment-countdown" aria-label="Masterclass countdown"><CountdownBox value={timeLeft.days} label="Days" /><CountdownBox value={timeLeft.hours} label="Hours" /><CountdownBox value={timeLeft.minutes} label="Minutes" /><CountdownBox value={timeLeft.seconds} label="Seconds" /></div>
+            <p className="masterclass-payment-date"><span aria-hidden="true">▣</span>Tuesday, December 8, 2026 · 9:00 AM EAT</p>
+            <p className="masterclass-payment-note"><span aria-hidden="true">✓</span>Complete your registration to unlock access to this exclusive masterclass.</p>
+            <a className="masterclass-payment-button" href={PAYSTACK_PAYMENT_LINK}><span aria-hidden="true">▣</span>Continue to Payment<b aria-hidden="true">→</b></a>
+            <p className="masterclass-price">KSh 100</p><p className="masterclass-security">▣ Your information is secure and encrypted.</p><p className="masterclass-powered">Powered by <strong>▰ paystack</strong></p>
+          </aside>
+        </div>
+      </section>
 
-            <p className="description">
-              Join me, <strong>Tr Mwangi</strong>, for a one-on-one conversation with Grade 11 students
-              as we explore different school cultures and the practices that make some schools stand out
-              in discipline and academic excellence.
-            </p>
-
-            <div className="event-info">
-              <div className="event-item">
-                <span className="event-icon">📅</span>
-                <div>
-                  <small>DATE</small>
-                    <strong>Tuesday, 8 December 2026</strong>
-                </div>
-              </div>
-
-              <div className="event-item">
-                <span className="event-icon">🕗</span>
-                <div>
-                  <small>TIME</small>
-                  <strong>9:00 AM EAT</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="countdown-container">
-              <p className="countdown-title">MASTERCLASS STARTS IN</p>
-
-              <div className="countdown">
-                <TimeBox value={timeLeft.days} label="Days" />
-                <TimeBox value={timeLeft.hours} label="Hours" />
-                <TimeBox value={timeLeft.minutes} label="Minutes" />
-                <TimeBox value={timeLeft.seconds} label="Seconds" />
-              </div>
-            </div>
-
-            <div className="payment-only-panel">
-              <p>
-                Click below to complete your masterclass registration with Paystack.
-              </p>
-
-              {requestError ? (
-                <div className="form-error">{requestError}</div>
-              ) : null}
-
-              <button
-                type="button"
-                className="payment-button"
-                onClick={handleSubmit}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Redirecting to payment…" : "Continue to Payment"}
-                <span>→</span>
-              </button>
-
-              <div className="secure-payment">
-                <span>🔒</span>
-                <div>
-                  <strong>Secure registration</strong>
-                  <small>Registration fee: KSh 100</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section className="masterclass-benefits" aria-label="Masterclass benefits">
+        <article><span aria-hidden="true">●●●</span><strong>Learn from<br />an Expert</strong></article><article><span aria-hidden="true">★</span><strong>Get Practical<br />Insights</strong></article><article><span aria-hidden="true">↗</span><strong>Excel in<br />Your Studies</strong></article><p>Invest in Your Future</p>
+      </section>
     </main>
   );
 }
