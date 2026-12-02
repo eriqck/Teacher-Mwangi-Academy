@@ -49,6 +49,12 @@ export default function MasterclassRegistration() {
           <a href="/">Home</a><a className="is-active" href="/masterclass">Masterclasses</a><a href="/dashboard">Resources</a><a href="/#about">About</a>
         </nav>
         <a href="/login" className="masterclass-account-link"><span aria-hidden="true">●</span>My Account</a>
+        <details className="masterclass-mobile-menu">
+          <summary>Menu <span aria-hidden="true">☰</span></summary>
+          <div className="masterclass-mobile-panel">
+            <a href="/">Home</a><a href="/masterclass">Masterclasses</a><a href="/dashboard">Resources</a><a href="/#about">About</a><a className="masterclass-mobile-account" href="/login">My Account</a>
+          </div>
+        </details>
       </header>
 
       <section className="masterclass-hero">

@@ -106,6 +106,27 @@ export default async function HomePage() {
               </>
             )}
           </div>
+
+          <details className="home-mobile-menu">
+            <summary>Menu <span aria-hidden="true">☰</span></summary>
+            <div className="home-mobile-panel">
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="home-mobile-link">
+                  {link.label}
+                </Link>
+              ))}
+              {user ? (
+                <form action="/api/auth/logout" method="post">
+                  <button type="submit" className="home-mobile-action home-button-reset">Log out</button>
+                </form>
+              ) : (
+                <>
+                  <Link href="/login" className="home-mobile-link">Sign in</Link>
+                  <Link href="/subscribe" className="home-mobile-action">Start subscription</Link>
+                </>
+              )}
+            </div>
+          </details>
         </nav>
       </section>
 

@@ -55,6 +55,27 @@ export async function SiteHeader({ user: initialUser }: { user?: UserRecord | nu
           </>
         )}
       </div>
+
+      <details className="mobile-nav-menu">
+        <summary>Menu <span aria-hidden="true">☰</span></summary>
+        <div className="mobile-nav-panel">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="mobile-nav-link">
+              {link.label}
+            </Link>
+          ))}
+          {user ? (
+            <form action="/api/auth/logout" method="post">
+              <button type="submit" className="mobile-nav-action">Log out</button>
+            </form>
+          ) : (
+            <>
+              <Link href="/login" className="mobile-nav-link">Sign in</Link>
+              <Link href="/signup" className="mobile-nav-action">Create account</Link>
+            </>
+          )}
+        </div>
+      </details>
     </header>
   );
 }
