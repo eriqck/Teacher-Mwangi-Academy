@@ -17,6 +17,23 @@
   --content: 1180px;
 }
 
+/* Final mobile navigation guard: public headers always collapse to Menu. */
+@media (max-width: 980px) {
+  .nav > .nav-links,
+  .nav > .nav-actions,
+  .home-nav > .home-nav-links,
+  .home-nav > .home-nav-actions {
+    display: none !important;
+  }
+
+  .nav > .mobile-nav-menu,
+  .home-nav > .home-mobile-menu {
+    display: block !important;
+    position: relative;
+    margin-left: auto;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
