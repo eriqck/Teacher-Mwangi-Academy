@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import "./MasterclassRegistration.css";
-import mwangiLogo from "@/assets/mwangi.jpg";
+import mwangiLogo from "@/assets/mwangi-logo.png";
 import masterclassStudent from "@/assets/tr.jpg";
 
 const MASTERCLASS_DATE = new Date("2026-12-08T09:00:00+03:00").getTime();
@@ -79,7 +79,7 @@ export default function MasterclassRegistration() {
       </section>
 
       <section className="masterclass-benefits" aria-label="Masterclass benefits">
-        <article><span aria-hidden="true">●●●</span><strong>Learn from<br />an Expert</strong></article><article><span aria-hidden="true">★</span><strong>Get Practical<br />Insights</strong></article><article><span aria-hidden="true">↗</span><strong>Excel in<br />Your Studies</strong></article><p>Invest in Your Future</p>
+        <article><span aria-hidden="true">●●●</span><strong>Learn from<br />an Expert</strong></article><article><span aria-hidden="true">★</span><strong>Get Practical<br />Insights</strong></article><article><span aria-hidden="true">↗</span><strong>Excel in<br />Your Studies</strong></article>
       </section>
     </main>
   );

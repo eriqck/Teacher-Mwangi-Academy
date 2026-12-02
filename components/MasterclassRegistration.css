@@ -14,7 +14,7 @@
 
 /* Keep the masterclass in the academy's shared earth-and-forest palette. */
 .masterclass-page { --master-blue:#1f6f5f; --master-deep:#132a1c; --master-yellow:#d6a419; background:#f6f0e4; color:#132a1c; }
-.masterclass-nav { background:rgba(255,253,248,.96); box-shadow:0 12px 30px rgba(19,42,28,.1); border-bottom:1px solid rgba(214,164,25,.18); }
+.masterclass-nav { background:#f6f0e4; box-shadow:none; border-bottom:1px solid rgba(31,111,95,.12); }
 .masterclass-nav-links { gap:8px; }
 .masterclass-nav-links a { display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; color:#46554a; font-weight:800; transition:color .18s ease,background .18s ease,transform .18s ease; }
 .masterclass-nav-links a:hover,.masterclass-nav-links .is-active { color:#b9421d; background:rgba(217,93,57,.1); transform:translateY(-1px); }
@@ -37,6 +37,6 @@
 .masterclass-price { color:#132a1c; }
 .masterclass-powered strong { color:#1f6f5f; }
 .masterclass-benefits { background:linear-gradient(145deg,#fffaf0,#e6f1e8); }
-.masterclass-benefits::after { background:#1f6f5f; }
+.masterclass-benefits::after { display:none; }
 .masterclass-benefits article { border-color:#bad4bf; color:#1f6f5f; }
 .masterclass-benefits article span { color:#d95d39; }

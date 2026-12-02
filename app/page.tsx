@@ -5,7 +5,7 @@ import path from "path";
 import { getCurrentUser } from "@/lib/auth";
 import { academyName } from "@/lib/business";
 import { levels, membershipPlans } from "@/lib/catalog";
-import mwangiLogo from "@/assets/mwangi.jpg";
+import mwangiLogo from "@/assets/mwangi-logo.png";
 
 const heroCards = [
   { icon: "📘", title: "Schemes", text: "Term-ready plans", href: "/levels/grade-6/schemes" },

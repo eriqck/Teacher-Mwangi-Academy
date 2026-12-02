@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getCurrentUser } from "@/lib/auth";
-import mwangiLogo from "@/assets/mwangi.jpg";
+import mwangiLogo from "@/assets/mwangi-logo.png";
 
 export default async function TeacherToolsLayout({
   children

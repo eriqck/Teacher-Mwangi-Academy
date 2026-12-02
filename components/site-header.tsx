@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getCurrentUser } from "@/lib/auth";
 import type { UserRecord } from "@/lib/store";
-import mwangiLogo from "@/assets/mwangi.jpg";
+import mwangiLogo from "@/assets/mwangi-logo.png";
 
 export async function SiteHeader({ user: initialUser }: { user?: UserRecord | null } = {}) {
   const user = initialUser === undefined ? await getCurrentUser() : initialUser;
