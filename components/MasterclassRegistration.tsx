@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import "./MasterclassRegistration.css";
 
 const MASTERCLASS_DATE = new Date(
-  "2026-08-22T19:00:00+03:00"
+  "2026-12-08T09:00:00+03:00"
 ).getTime();
+const PAYSTACK_PAYMENT_LINK = "https://paystack.shop/pay/0zn6rjq69-";
 
 interface TimeLeft {
   days: number;
@@ -81,7 +82,7 @@ export default function MasterclassRegistration() {
     setIsSubmitting(true);
 
     try {
-      window.location.href = "https://paystack.shop/pay/4tl2d8rd4-";
+      window.location.href = PAYSTACK_PAYMENT_LINK;
     } catch (error) {
       setRequestError(
         error instanceof Error ? error.message : "An unexpected error occurred."
@@ -101,7 +102,7 @@ export default function MasterclassRegistration() {
           </div>
 
           <div className="content-wrapper">
-            <p className="eyebrow">JOIN US ON SATURDAY</p>
+            <p className="eyebrow">JOIN US ON TUESDAY</p>
 
             <h1>
               Term 3 & Beyond:
@@ -130,7 +131,7 @@ export default function MasterclassRegistration() {
                 <span className="event-icon">📅</span>
                 <div>
                   <small>DATE</small>
-                    <strong>Saturday, August 22</strong>
+                    <strong>Tuesday, 8 December 2026</strong>
                 </div>
               </div>
 
@@ -138,7 +139,7 @@ export default function MasterclassRegistration() {
                 <span className="event-icon">🕗</span>
                 <div>
                   <small>TIME</small>
-                  <strong>7:00 PM EAT</strong>
+                  <strong>9:00 AM EAT</strong>
                 </div>
               </div>
             </div>
