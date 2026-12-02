@@ -105,25 +105,15 @@ export default function MasterclassRegistration() {
             <p className="eyebrow">JOIN US ON TUESDAY</p>
 
             <h1>
-              Term 3 & Beyond:
+              Grade 11
               <br />
-              <span>Preparing For The Future</span>
+              <span>One-on-One Interaction</span>
             </h1>
 
             <p className="description">
-              As we wrap up the holiday and prepare for Term 3, 
-              join me for an important conversation with a Professional 
-              Counselling Psychologist and a Professional Career Counsellor &
-              Mentor. Key issues: • Parent–child communication • 
-              Planning for Grade 11, Grade 12 and beyond
-            </p>
-
-            <p className="description">
-              Join us on{" "}
-              <strong>Tr Mwangi Academy</strong>
-              {" "}as we engage Professional 
-              Counselling Psychologist and a Professional Career Counsellor &
-              Mentor
+              Join me, <strong>Tr Mwangi</strong>, for a one-on-one conversation with Grade 11 students
+              as we explore different school cultures and the practices that make some schools stand out
+              in discipline and academic excellence.
             </p>
 
             <div className="event-info">
