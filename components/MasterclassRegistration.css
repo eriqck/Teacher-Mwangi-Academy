@@ -11,3 +11,32 @@
 .masterclass-benefits { position:relative; display:flex; align-items:stretch; gap:0; padding:28px clamp(20px,5vw,76px) 35px; background:linear-gradient(145deg,#f7fbff,#dce8ff); }.masterclass-benefits::after { content:""; position:absolute; right:-45px; bottom:-80px; width:37%; height:180px; border-radius:80px 0 0 0; background:#063184; transform:skewY(-8deg); }.masterclass-benefits article { position:relative; z-index:1; display:flex; align-items:center; gap:18px; min-width:230px; padding:14px 34px; border-right:2px solid #4375cf; color:#09236a; }.masterclass-benefits article:first-child { padding-left:25px; }.masterclass-benefits article span { color:#0755d8; font-size:1.7rem; letter-spacing:-4px; }.masterclass-benefits article:nth-child(2) span { color:var(--master-yellow); font-size:2.8rem; }.masterclass-benefits article strong { font-size:1.1rem; line-height:1.28; }.masterclass-benefits p { position:relative; z-index:2; margin:auto 20px auto auto; color:#fff; font-size:clamp(1.3rem,2.5vw,2.25rem); font-style:italic; font-weight:900; }
 @media (max-width:1120px) { .masterclass-hero-content { grid-template-columns:minmax(0,1fr) minmax(330px,.82fr); }.masterclass-student-visual { position:absolute; inset:0 27% 0 23%; opacity:.55; }.masterclass-payment-card { margin-left:0; }.masterclass-copy { padding:20px; }.masterclass-benefits { flex-wrap:wrap; }.masterclass-benefits p { display:none; } }
 @media (max-width:760px) { .masterclass-nav { gap:12px; min-height:68px; padding:8px 16px; }.masterclass-brand-logo { width:148px; height:45px; }.masterclass-nav-links { display:none; }.masterclass-account-link { padding:10px 13px; font-size:.76rem; }.masterclass-hero { padding:36px 16px 45px; }.masterclass-hero-content { display:block; }.masterclass-copy { padding:0; }.masterclass-copy h1 { font-size:clamp(3.3rem,15vw,5.4rem); letter-spacing:-3px; }.masterclass-description { font-size:1rem; }.masterclass-event-details { gap:20px; }.masterclass-event-detail + .masterclass-event-detail { padding-left:18px; }.masterclass-event-icon { font-size:2rem; }.masterclass-event-detail strong { font-size:.92rem; }.masterclass-inline-countdown { margin-top:22px; padding:15px 8px; }.masterclass-inline-countdown .masterclass-countdown-box strong { font-size:1.55rem; }.masterclass-countdown-box span { font-size:.7rem; }.masterclass-student-visual { position:relative; inset:auto; height:250px; margin-top:15px; opacity:1; }.masterclass-student-visual img { min-height:250px; width:90%; }.masterclass-payment-card { margin:20px 0 0; padding:52px 16px 18px; border-radius:24px; }.masterclass-payment-heading { left:5%; right:5%; min-height:55px; font-size:.92rem; }.masterclass-payment-countdown .masterclass-countdown-box { min-height:78px; }.masterclass-payment-date { font-size:.75rem; }.masterclass-payment-note { font-size:.82rem; }.masterclass-payment-button { min-height:61px; border-radius:18px; font-size:.98rem; }.masterclass-benefits { display:grid; grid-template-columns:1fr; padding:20px 24px; }.masterclass-benefits article { min-width:0; padding:14px 0; border-right:0; border-bottom:1px solid #89a8e4; }.masterclass-benefits article:first-child { padding-left:0; }.masterclass-benefits article:last-of-type { border:0; } }
+
+/* Keep the masterclass in the academy's shared earth-and-forest palette. */
+.masterclass-page { --master-blue:#1f6f5f; --master-deep:#132a1c; --master-yellow:#d6a419; background:#f6f0e4; color:#132a1c; }
+.masterclass-nav { background:rgba(255,253,248,.96); box-shadow:0 12px 30px rgba(19,42,28,.1); border-bottom:1px solid rgba(214,164,25,.18); }
+.masterclass-nav-links { gap:8px; }
+.masterclass-nav-links a { display:inline-flex; align-items:center; min-height:40px; padding:0 12px; border-radius:999px; color:#46554a; font-weight:800; transition:color .18s ease,background .18s ease,transform .18s ease; }
+.masterclass-nav-links a:hover,.masterclass-nav-links .is-active { color:#b9421d; background:rgba(217,93,57,.1); transform:translateY(-1px); }
+.masterclass-account-link { background:linear-gradient(135deg,#d95d39,#e9891d); box-shadow:0 10px 20px rgba(217,93,57,.2); transition:transform .18s ease,box-shadow .18s ease; }
+.masterclass-account-link:hover { transform:translateY(-2px); box-shadow:0 14px 24px rgba(217,93,57,.3); }
+.masterclass-hero { background:radial-gradient(circle at 48% 42%,#438d78 0,#1f6f5f 33%,#132a1c 76%); }
+.masterclass-hero::before { border-color:rgba(255,235,182,.28); box-shadow:0 0 0 32px rgba(255,242,206,.08),0 0 0 76px rgba(255,242,206,.05); }
+.masterclass-hero::after { background:#d6a419; }
+.masterclass-hero-pattern { color:rgba(255,235,182,.32); }
+.masterclass-student-aura { background:radial-gradient(circle,rgba(255,221,135,.4),rgba(214,164,25,.13) 58%,transparent 60%); }
+.masterclass-payment-card { color:#132a1c; box-shadow:0 24px 50px rgba(19,42,28,.32); }
+.masterclass-payment-heading { color:#132a1c; }
+.masterclass-payment-countdown { border-color:#e4dcc9; }
+.masterclass-payment-countdown .masterclass-countdown-box { border-color:#d5e2d7; background:#edf5ef; color:#1f6f5f; }
+.masterclass-payment-date span { color:#1f6f5f; }
+.masterclass-payment-note { background:#eef6ec; color:#295240; }
+.masterclass-payment-note span { background:#1f8d5d; }
+.masterclass-payment-button { background:linear-gradient(135deg,#d95d39,#e9891d); box-shadow:0 12px 18px rgba(217,93,57,.26); }
+.masterclass-payment-button:hover { box-shadow:0 16px 26px rgba(217,93,57,.35); }
+.masterclass-price { color:#132a1c; }
+.masterclass-powered strong { color:#1f6f5f; }
+.masterclass-benefits { background:linear-gradient(145deg,#fffaf0,#e6f1e8); }
+.masterclass-benefits::after { background:#1f6f5f; }
+.masterclass-benefits article { border-color:#bad4bf; color:#1f6f5f; }
+.masterclass-benefits article span { color:#d95d39; }
